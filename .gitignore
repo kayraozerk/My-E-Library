@@ -1,0 +1,11 @@
+*.[aA][zZ][wW]3
+*.[aA][zZ][wW]
+*.[mM][oO][bB][iI]
+/data/
+/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+/dist/
+
+.DS_Store
