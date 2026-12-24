@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5a3219">
+  <title>My E-Library</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/library.css">
+  <link rel="stylesheet" href="/static/css/books.css">
+  <link rel="stylesheet" href="/static/css/detail.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#kitaplik">Kitaplara geç</a>
+  <div class="cabinet">
+    <header class="cornice" id="cornice">
+      <div class="brand">
+        <h1 class="nameplate">My E-Library</h1>
+        <p class="stats">
+          <span id="stats"></span>
+          <button type="button" class="linkish" id="errorsButton" hidden></button>
+        </p>
+      </div>
+      <div class="tools" id="tools">
+        <div class="search">
+          <label class="sr" for="search">Kitap ya da yazar ara</label>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+          <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Kitap ya da yazar ara">
+          <button type="button" id="clearSearch" aria-label="Aramayı temizle" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+        </div>
+        <fieldset class="views">
+          <legend class="sr">Diziliş</legend>
+          <label><input type="radio" name="view" value="author" checked><span>Yazara göre</span></label>
+          <label><input type="radio" name="view" value="title"><span>Başlığa göre</span></label>
+        </fieldset>
+      </div>
+      <nav class="letters" id="letters" aria-label="Harfe git"></nav>
+    </header>
+
+    <main class="case" id="kitaplik" tabindex="-1">
+      <div class="notice" id="notice" role="alert" hidden><span id="noticeText"></span><button type="button" class="brass-button" id="retry">Yeniden dene</button></div>
+      <div class="rows" id="rows" aria-hidden="true"></div>
+      <div class="books" id="books" role="group" aria-label="Kitaplar"></div>
+      <section class="paper-note" id="empty" hidden>
+        <h2 id="emptyTitle"></h2>
+        <p id="emptyText"></p>
+        <p class="path" id="emptyPath"></p>
+        <button type="button" class="brass-button" id="emptyAction"></button>
+      </section>
+    </main>
+
+    <footer class="plinth">
+      <p>Kitap klasörü: <span class="path" id="booksDir"></span></p>
+      <button type="button" class="brass-button" id="openFolder">Klasörü aç</button>
+    </footer>
+  </div>
+
+  <div class="tooltip" id="tooltip" aria-hidden="true" hidden><strong></strong><span></span></div>
+  <p class="toast" id="toast" popover="manual" aria-hidden="true"></p>
+  <p class="sr" id="status" role="status"></p>
+
+  <dialog class="detail" id="detail" aria-labelledby="dTitle">
+    <div class="stage" id="stage" aria-hidden="true"></div>
+    <article class="card" id="card">
+      <button type="button" class="close" id="dClose" aria-label="Kitabı rafa koy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
+      <div id="dView">
+        <p class="card-author" id="dSort"></p>
+        <h2 id="dTitle" tabindex="-1"></h2>
+        <dl id="dFacts"></dl>
+        <div class="card-actions"><button type="button" class="ink-button" id="dEdit">Bilgileri düzelt</button></div>
+      </div>
+      <form id="dForm" hidden novalidate>
+        <div class="field"><label for="fTitle">Kitabın adı</label><input id="fTitle" autocomplete="off"><p class="field-error" id="fTitleError" hidden></p></div>
+        <div class="field"><label for="fAuthors">Yazarlar</label><textarea id="fAuthors" rows="2" aria-describedby="fAuthorsHint"></textarea><p class="hint" id="fAuthorsHint">Her satıra bir yazar</p></div>
+        <div class="field"><label for="fSort">Rafta dizileceği ad</label><input id="fSort" autocomplete="off" aria-describedby="fSortHint"><p class="hint" id="fSortHint">“Soyad, Ad” biçiminde. Boş bırakırsan ilk yazardan bulunur.</p></div>
+        <p class="field-error" id="fError" role="alert" hidden></p>
+        <div class="card-actions">
+          <button type="submit" class="ink-button strong" id="fSave">Kaydet</button>
+          <button type="button" class="ink-button" id="fCancel">Vazgeç</button>
+          <button type="button" class="ink-button quiet" id="fReset">Dosyadaki bilgilere dön</button>
+        </div>
+      </form>
+    </article>
+  </dialog>
+
+  <dialog class="errors" id="errorsDialog" aria-labelledby="eTitle">
+    <h2 id="eTitle">Okunamayan dosyalar</h2>
+    <p>Bu dosyalar rafa konamadı. Kindle’dan yeniden kopyalamayı dene.</p>
+    <ul id="errorsList"></ul>
+    <button type="button" class="ink-button strong" id="errorsClose">Kapat</button>
+  </dialog>
+</body>
+</html>
